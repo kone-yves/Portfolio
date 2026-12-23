@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Référencement : ce que Google affiche dans ses résultats -->
+    <title>Yves – Développeur Full Stack | Portfolio</title>
+    <meta name="description" content="Portfolio d'Yves, développeur Full Stack. Je conçois des applications web modernes et performantes avec HTML, CSS, JavaScript, PHP, Laravel et SQL.">
+
+    <!-- Aperçu quand le lien est partagé (LinkedIn, WhatsApp, Facebook...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Yves – Développeur Full Stack">
+    <meta property="og:description" content="Je conçois des applications web modernes, performantes et adaptées aux besoins des utilisateurs.">
+
+    <!-- Icône de l'onglet -->
+    <link rel="icon" type="image/png" href="image/icons8-source-code-96.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jockey+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <!-- Lien invisible, visible seulement au clavier (touche Tab) -->
+    <a href="#contenu" class="lien-evitement">Aller au contenu</a>
+
+    <header>
+        <nav aria-label="Navigation principale">
+            <a href="#accueil" class="logo">
+                <img src="image/icons8-source-code-96.png" alt="">
+                <span class="logo-texte">YvesDev</span>
+            </a>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#projets">Projets</a></li>
+            </ul>
+            <a href="#contact" class="btn-contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        <!-- ========== ACCUEIL ========== -->
+        <section id="accueil" class="hero">
+            <div class="hero-texte">
+                <p class="hero-bienvenue">Bienvenue sur mon portfolio professionnel</p>
+                <h1 class="hero-titre">Salut, je suis Yves</h1>
+                <p class="hero-description">
+                    Développeur Full Stack passionné, je conçois des applications web
+                    modernes, performantes et adaptées aux besoins des utilisateurs.
+                </p>
+                <div class="hero-boutons">
+                    <a href="#projets" class="btn-principal">Voir mon travail</a>
+                    <a href="cv-yves-kone.pdf" target="_blank" rel="noopener" class="btn-secondaire" aria-label="Voir mon CV (PDF, nouvel onglet)">Voir mon CV</a>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <img src="image/photo-avatar.webp" alt="Avatar illustré d'Yves" width="600" height="720">
+            </div>
+        </section>
+
+        <!-- ========== À PROPOS ========== -->
+        <section id="apropos" class="apropos">
+            <h2 class="titre-section">À propos de <span>moi</span></h2>
+            <p class="apropos-role">Développeur Full Stack</p>
+            <p class="apropos-texte">Jeune développeur passionné par le web et les nouvelles technologies. Curieux, créatif et motivé, j’aime concevoir des projets modernes et apprendre constamment de nouvelles compétences.</p>
+
+            <div class="competences">
+                <article class="carte-competence">
+                    <div class="competence-icone">
+                        <img src="image/frontend.png" alt="" width="50" height="50">
+                    </div>
+                    <h3>Frontend</h3>
+                    <p>Je crée des interfaces modernes et interactives, adaptées à tous les écrans.</p>
+                    <ul class="skills">
+                        <li><span class="skill-logo"><img src="image/skills/html5.svg" alt="" width="30" height="30"></span>HTML</li>
+                        <li><span class="skill-logo"><img src="image/skills/css3.svg" alt="" width="30" height="30"></span>CSS</li>
+                        <li><span class="skill-logo"><img src="image/skills/javascript.svg" alt="" width="30" height="30"></span>JavaScript</li>
+                        <li><span class="skill-logo"><img src="image/skills/react.svg" alt="" width="30" height="30"></span>React</li>
+                    </ul>
+                </article>
+                <article class="carte-competence">
+                    <div class="competence-icone">
+                        <img src="image/database.png" alt="" width="50" height="50">
+                    </div>
+                    <h3>Backend</h3>
+                    <p>Je développe la logique des applications et je gère les bases de données.</p>
+                    <ul class="skills">
+                        <li><span class="skill-logo"><img src="image/skills/php.svg" alt="" width="30" height="30"></span>PHP</li>
+                        <li><span class="skill-logo"><img src="image/skills/laravel.svg" alt="" width="30" height="30"></span>Laravel</li>
+                        <li><span class="skill-logo"><img src="image/skills/mysql.svg" alt="" width="30" height="30"></span>MySQL</li>
+                    </ul>
+                </article>
+                <article class="carte-competence">
+                    <div class="competence-icone">
+                        <img src="image/Design2.png" alt="" width="48" height="48">
+                    </div>
+                    <h3>Design</h3>
+                    <p>Je conçois des maquettes, des affiches et des visuels.</p>
+                    <ul class="skills">
+                        <li><span class="skill-logo"><img src="image/skills/photoshop.svg" alt="" width="30" height="30"></span>Photoshop</li>
+                        <li><span class="skill-logo"><img src="image/skills/canva.svg" alt="" width="30" height="30"></span>Canva</li>
+                        <li><span class="skill-logo"><img src="image/skills/figma.svg" alt="" width="30" height="30"></span>Figma</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== PROJETS ========== -->
+        <section id="projets" class="projets">
+            <h2 class="titre-section"><span>Mes</span> projets récents</h2>
+
+            <div class="projets-liste">
+                <div class="carte-projet carte-projet-photo">
+                    <img src="image/photo-projet.webp" alt="Clavier d'ordinateur rétroéclairé" width="1400" height="933" loading="lazy">
+                </div>
+                <article class="carte-projet">
+                    <img src="image/carte-afrique.webp" alt="Capture d'écran de la carte interactive de l'Afrique" width="1400" height="642" loading="lazy">
+                    <h3>Carte interactive</h3>
+                    <a href="#" class="btn-voir-plus">Voir plus</a>
+                </article>
+                <article class="carte-projet">
+                    <img src="image/projet-mercedes.webp" alt="Capture d'écran du site automobile Mercedes-AMG" width="1400" height="624" loading="lazy">
+                    <h3>Site automobile</h3>
+                    <a href="#" class="btn-voir-plus">Voir plus</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== CHIFFRES ========== -->
+        <section class="chiffres" aria-label="Chiffres clés">
+            <div class="chiffres-liste">
+                <div>
+                    <p class="chiffre"><span class="compteur">24</span> mois</p>
+                    <p class="chiffre-label">Expérience</p>
+                </div>
+                <div>
+                    <p class="chiffre">+<span class="compteur">10</span></p>
+                    <p class="chiffre-label">Projets</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section id="contact" class="contact">
+            <h2 class="titre-section">Contactez-<span>moi</span></h2>
+
+            <div class="contact-contenu">
+                <div class="contact-image">
+                    <img src="image/photo-contact.webp" alt="" width="1000" height="1000" loading="lazy">
+                </div>
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/xeagvznr" method="POST">
+                        <div class="champ">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="family-name" required>
+                        </div>
+                        <div class="champ">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" autocomplete="given-name" required>
+                        </div>
+                        <div class="champ">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="exemple@mail.com" autocomplete="email" required>
+                        </div>
+                        <div class="champ">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Votre message..." required></textarea>
+                        </div>
+                        <input type="hidden" name="_subject" value="Nouveau message depuis mon portfolio">
+                        <button type="submit">Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-logo">
+            <p>YvesDev</p>
+            <i class="fa-solid fa-code" aria-hidden="true"></i>
+        </div>
+        <div class="footer-reseaux">
+            <a href="https://www.linkedin.com/in/wawogninlin-yves-roland-kone" target="_blank" rel="noopener noreferrer" aria-label="Mon profil LinkedIn (nouvel onglet)">
+                <i class="fa-brands fa-square-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/kone-yves" target="_blank" rel="noopener noreferrer" aria-label="Mon profil GitHub (nouvel onglet)">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:konewawogninlinyvesroland@gmail.com" aria-label="M'envoyer un email">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/2250576042964" target="_blank" rel="noopener noreferrer" aria-label="Me contacter sur WhatsApp (nouvel onglet)">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+        </div>
+        <div>
+            <a href="#accueil" aria-label="Retour en haut de la page">
+                <i class="fa-solid fa-circle-up" aria-hidden="true"></i>
+            </a>
+        </div>
+    </footer>
+</body>
+</html>

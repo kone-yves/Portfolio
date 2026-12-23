@@ -1,0 +1,665 @@
+/* =========================================================
+   VARIABLES : on change une couleur ici, elle change partout
+   ========================================================= */
+:root{
+    --bleu: #2600D9;          /* le bleu du site */
+    --bleu-clair: #7B6CFF;    /* seulement pour le contour de la navigation au clavier */
+    --noir: black;
+    --blanc: white;
+    --ombre: 0px 10px 10px rgba(0, 0, 0, 0.2);
+    --halo-bleu: 0 0 25px var(--bleu),
+                 0 0 50px var(--bleu),
+                 0 0 75px var(--bleu);
+    --degrade: linear-gradient(to right, #F27121, #E94057, #8A2387);
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    background-color: var(--noir);
+    color: var(--blanc);
+    font-family: "Jockey One", sans-serif;   /* une seule fois : tous les enfants en héritent */
+}
+/* Les champs de formulaire n'héritent pas de la police par défaut : on le force */
+button, input, textarea{
+    font-family: inherit;
+}
+/* Une image ne dépasse jamais de son conteneur et garde ses proportions */
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- Accessibilité ---------- */
+/* Contour bien visible quand on navigue au clavier (Tab) */
+a:focus-visible,
+button:focus-visible{
+    outline: 3px solid var(--bleu-clair);
+    outline-offset: 3px;
+}
+/* Lien "Aller au contenu" : caché, il apparaît quand on appuie sur Tab */
+.lien-evitement{
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    padding: 10px 15px;
+    background-color: var(--blanc);
+    color: var(--noir);
+    border-radius: 5px;
+}
+.lien-evitement:focus{
+    top: 10px;
+}
+
+/* ---------- Titres de section (À propos, Projets, Contact) ---------- */
+.titre-section{
+    font-size: clamp(2.2rem, 5vw, 55px);
+    text-align: center;
+}
+.titre-section span{
+    color: var(--bleu);
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+header nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 20px;
+}
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--blanc);
+}
+.logo img{
+    width: 50px;
+}
+.logo-texte{
+    font-size: 1.5em;
+}
+nav ul{
+    display: flex;
+    gap: clamp(1.5rem, 8vw, 10rem);   /* min | idéal (8% de la largeur) | max */
+}
+nav ul li{
+    list-style: none;
+    position: relative;
+}
+nav ul li a {
+    text-decoration: none;
+    color: var(--blanc);
+}
+nav li::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--bleu);
+    transition: width 0.3s ease;
+}
+nav li:hover::after,
+nav li:focus-within::after{
+    width: 100%;
+}
+header nav .btn-contact{
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--bleu);
+    border: 2px solid transparent;   /* bordure invisible : le bouton ne bouge plus au survol */
+    padding: 7px;
+    color: var(--blanc);
+    border-radius: 10px;
+    font-size: 20px;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+header nav .btn-contact:hover{
+    background-color: var(--noir);
+    border-color: var(--bleu);
+}
+
+/* =========================================================
+   ACCUEIL (hero)
+   ========================================================= */
+.hero{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: clamp(2rem, 10vw, 20rem);
+    margin-top: 15vh;
+    padding: 0 16px;
+}
+.hero-bienvenue{
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--bleu);
+    font-size: 20px;
+    border-right: 3px solid var(--bleu);
+    animation: ecriture 3s steps(30) infinite;
+}
+@keyframes ecriture {
+    0%   { width: 0; }
+    50%  { width: 100%; }
+    100% { width: 0; }
+}
+.hero-titre{
+    margin-top: 15px;
+    font-size: clamp(2.2rem, 5vw, 50px);
+}
+.hero-description{
+    max-width: 16em;
+    margin-top: 4vh;
+    font-size: 20px;
+}
+.hero-boutons {
+    display: flex;
+    align-items: center;
+    gap: 7vh;
+    margin-top: 5vh;
+}
+.btn-principal,
+.btn-secondaire{
+    display: inline-block;
+    padding: 10px;
+    border-radius: 10px;
+    color: var(--blanc);
+    font-size: 15px;
+    text-decoration: none;
+}
+.btn-principal {
+    border: 2px solid transparent;
+    background-color: var(--bleu);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+.btn-principal:hover{
+    background-color: var(--noir);
+    border-color: var(--bleu);
+}
+.btn-secondaire{
+    border: 2px solid var(--bleu);
+    background-color: var(--noir);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.btn-secondaire::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 100%;
+    background-color: var(--bleu);
+    transition: width 0.5s ease;
+    z-index: -1;
+}
+.btn-secondaire:hover::before{
+    width: 100%;
+}
+.hero-avatar img{
+    display: block;
+    width: 300px;
+    height: 300px;               /* largeur = hauteur -> cercle parfait */
+    padding: 30px;
+    object-fit: cover;           /* remplit le cercle sans déformer la photo */
+    object-position: center top; /* garde le haut (le visage) si on doit rogner */
+    background-color: var(--bleu);
+    border-radius: 50%;
+    box-shadow: var(--halo-bleu);
+}
+
+/* =========================================================
+   À PROPOS + COMPÉTENCES
+   ========================================================= */
+.apropos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 100px;
+    padding: 0 16px;
+}
+.apropos-role{
+    margin-top: 10px;
+    font-size: 15px;
+}
+.apropos-texte{
+    max-width: 65ch;   /* 65 caractères par ligne max : idéal pour lire */
+    margin-top: 20px;
+    font-size: 15px;
+}
+.competences{
+    display: flex;
+    flex-wrap: wrap;   /* les cartes passent à la ligne s'il n'y a plus de place */
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 2rem;
+    width: 100%;
+    margin-top: 15vh;
+}
+.carte-competence{
+    flex: 1 1 280px;   /* grandit, rétrécit, base de 280px */
+    max-width: 420px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    /* 2 fonds superposés : l'intérieur sombre + la bordure en dégradé */
+    background: linear-gradient(160deg, #150A4A, #08080F 60%) padding-box,
+                linear-gradient(160deg, var(--bleu), #1C1C2E 55%, var(--bleu)) border-box;
+    border: 2px solid transparent;
+    border-radius: 24px;
+    transition: translate 0.4s ease, box-shadow 0.4s ease;
+}
+.carte-competence:hover{
+    translate: 0 -10px;   /* la carte se soulève */
+    box-shadow: 0 0 15px var(--bleu),
+                0 0 45px var(--bleu);
+}
+.competence-icone{
+    display: grid;
+    place-items: center;   /* centre l'icône dans son carré */
+    width: 72px;
+    height: 72px;
+    background-color: var(--bleu);
+    border-radius: 18px;
+    transition: rotate 0.4s ease;
+}
+.carte-competence:hover .competence-icone{
+    rotate: -8deg;
+}
+.competence-icone img{
+    width: 40px;
+    filter: invert(1);   /* icône noire -> blanche */
+}
+.carte-competence h3{
+    margin-top: 20px;
+    font-size: 30px;
+}
+.carte-competence p{
+    margin-top: 10px;
+    margin-bottom: 25px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+/* ---------- Logos des technologies ---------- */
+.skills{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 colonnes égales */
+    gap: 10px;
+    margin-top: auto;   /* pousse les logos en bas : alignés entre les cartes */
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    list-style: none;
+}
+.skills li{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+.skill-logo{
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    background-color: var(--blanc);
+    border-radius: 14px;
+    transition: scale 0.3s ease;
+}
+.skills li:hover .skill-logo{
+    scale: 1.12;
+}
+.skill-logo img{
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* =========================================================
+   PROJETS
+   ========================================================= */
+.projets{
+    margin-top: 25vh;
+}
+.projets-liste{
+    display: flex;
+    align-items: center;
+    gap: 5em;
+    margin: 3%;
+}
+.carte-projet{
+    width: 70%;
+    text-align: center;
+}
+.carte-projet img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;   /* toutes les images ont la même forme (2 fois plus larges que hautes) */
+    object-fit: cover;     /* remplit cette forme sans être écrasée */
+    object-position: left center;   /* si on doit rogner, on garde le côté gauche (là où est le texte) */
+    border-radius: 10px;
+}
+/* Les cartes avec titre ont un fond bleu ; la carte "photo seule" n'en a pas */
+.carte-projet:not(.carte-projet-photo){
+    padding-bottom: 25px;
+    background-color: var(--bleu);
+    border-radius: 10px;
+    box-shadow: var(--ombre);
+}
+.carte-projet h3{
+    margin-top: 15px;
+    font-size: 30px;
+}
+.btn-voir-plus{
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px;
+    text-decoration: none;
+    color: var(--blanc);
+    font-size: 15px;
+    background-color: var(--noir);
+    border-radius: 5px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+.btn-voir-plus::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 100%;
+    background: var(--degrade);
+    transition: width 0.5s ease;
+    z-index: -1;
+}
+.btn-voir-plus:hover::before{
+    width: 100%;
+}
+
+/* =========================================================
+   CHIFFRES
+   ========================================================= */
+.chiffres-liste{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30%;
+    margin: 7em 4em 0;
+    padding: 10px;
+    text-align: center;
+}
+.chiffre {
+    font-variant-numeric: tabular-nums;   /* chiffres de même largeur : le texte ne tremble pas */
+    font-size: clamp(2.5rem, 6vw, 70px);
+}
+.chiffre-label{
+    font-size: clamp(1.2rem, 3vw, 40px);
+    text-transform: uppercase;   /* affiché en majuscules, mais écrit normalement dans le HTML */
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact{
+    margin-top: 10%;
+}
+.contact-contenu {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 50px;
+    padding: 50px 16px 100px;
+}
+.contact-image{
+    flex: 0 1 500px;
+}
+.contact-image img{
+    display: block;
+    width: 100%;
+}
+.contact-form{
+    flex: 0 1 480px;
+}
+.contact-form form{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: clamp(30px, 6vw, 80px);
+    background-color: var(--bleu);
+    border-radius: 10px;
+    box-shadow: var(--ombre);
+}
+.champ{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.champ label{
+    font-size: 16px;
+}
+.champ input,
+.champ textarea{
+    border: 2px solid transparent;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: var(--noir);
+    color: var(--blanc);
+    font-size: 15px;
+}
+.champ textarea{
+    resize: vertical;
+}
+.champ input:focus,
+.champ textarea:focus{
+    outline: none;
+    border-color: var(--blanc);
+}
+.contact-form button{
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 12px 30px;
+    font-size: 15px;
+    background-color: var(--blanc);
+    color: var(--noir);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.contact-form button:focus-visible{
+    outline-color: var(--blanc);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 5vh 16px;
+    background-color: var(--bleu);
+    border-radius: 5px;
+}
+footer a{
+    text-decoration: none;
+    color: var(--blanc);
+}
+footer a:focus-visible{
+    outline-color: var(--blanc);
+}
+footer i{
+    font-size: 40px;
+}
+.footer-logo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.footer-logo p{
+    font-size: 32px;
+}
+.footer-reseaux{
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================================================
+   APPARITION AU SCROLL (les classes sont ajoutées par index.js)
+   ========================================================= */
+.reveal{
+    opacity: 0;
+}
+.reveal.visible{
+    animation: apparition 0.8s ease both;
+}
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(50px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   ANIMATIONS RÉDUITES
+   Si la personne a demandé à son système de limiter les animations
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    html{
+        scroll-behavior: auto;
+    }
+    .hero-bienvenue{
+        animation: none;
+        width: auto;
+        border-right: none;
+    }
+    *, *::before, *::after{
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE : TABLETTE (900px et moins)
+   ========================================================= */
+@media (max-width: 900px) {
+    /* Accueil : l'avatar passe au-dessus du texte */
+    .hero{
+        flex-direction: column-reverse;
+        margin-top: 8vh;
+    }
+    .hero-texte{
+        text-align: center;
+    }
+    .hero-bienvenue,
+    .hero-description{
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-boutons{
+        justify-content: center;
+    }
+
+    /* Projets : les cartes s'empilent */
+    .projets-liste{
+        flex-direction: column;
+        gap: 2rem;
+        margin: 3rem 16px;
+    }
+    .carte-projet{
+        width: 100%;
+        max-width: 600px;
+    }
+
+    /* Chiffres */
+    .chiffres-liste{
+        margin: 4em 16px 0;
+        gap: 15%;
+    }
+
+    /* Contact : l'image passe au-dessus du formulaire */
+    .contact-contenu{
+        flex-direction: column;
+    }
+    .contact-image,
+    .contact-form{
+        flex: none;
+        width: 100%;
+        max-width: 480px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE : TÉLÉPHONE (600px et moins)
+   ========================================================= */
+@media (max-width: 600px) {
+    /* Menu : logo + Contact sur la 1re ligne, liens en dessous */
+    header nav{
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 10px;
+        font-size: 18px;
+    }
+    header nav ul{
+        order: 3;           /* passe après le bouton Contact */
+        width: 100%;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    .logo img{
+        width: 40px;
+    }
+
+    .hero-bienvenue{
+        font-size: 16px;
+    }
+    .hero-description{
+        font-size: 18px;
+    }
+    .hero-boutons{
+        gap: 1rem;
+    }
+    .hero-avatar img{
+        width: 220px;
+        height: 220px;
+        padding: 20px;
+    }
+
+    .carte-competence{
+        padding: 25px;
+    }
+    .carte-competence h3{
+        font-size: 26px;
+    }
+
+    .projets{
+        margin-top: 15vh;
+    }
+    .carte-projet h3{
+        font-size: 24px;
+    }
+
+    footer{
+        flex-direction: column;
+    }
+}
