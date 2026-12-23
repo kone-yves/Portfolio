@@ -663,3 +663,48 @@ footer i{
         flex-direction: column;
     }
 }
+
+/* =========================================================
+   PROJETS : petits cadres côte à côte (4, puis 2, puis 1 par ligne)
+   ========================================================= */
+.projets-liste{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+    max-width: 1300px;
+    margin: 50px auto 0;
+    padding: 0 16px;
+}
+.projets-liste .carte-projet{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    padding-bottom: 20px;
+    overflow: hidden;
+}
+.projets-liste .carte-projet img{
+    border-radius: 0;
+}
+.projets-liste .carte-projet h3{
+    padding: 0 12px;
+    font-size: 23px;
+}
+.projets-liste .carte-projet p{
+    margin: 8px 0 16px;
+    padding: 0 14px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.projets-liste .btn-voir-plus{
+    margin-top: auto;   /* boutons alignés en bas des cadres */
+    padding: 12px 18px;
+}
+@media (max-width: 1000px) {
+    .projets-liste{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .projets-liste{ grid-template-columns: minmax(0, 1fr); }
+}
